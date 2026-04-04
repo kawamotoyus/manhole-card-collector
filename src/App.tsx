@@ -6,7 +6,7 @@ import { CardItem } from './components/CardItem';
 import LoginPage from './components/LoginPage';
 import UserMenu from './components/UserMenu';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
-import { MapPin, LayoutGrid, CheckCircle2, CircleDashed, Search, Loader2 } from 'lucide-react';
+import { MapPin, Search, Loader2 } from 'lucide-react';
 import clsx from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
@@ -47,129 +47,130 @@ const AppContent: React.FC = () => {
     }, [collection, filter, searchQuery]);
 
     return (
-        <div className="min-h-screen bg-[#111116] text-white selection:bg-blue-500/30">
-            {/* Background ambient glow */}
-            <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/10 blur-[120px] mix-blend-screen" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/10 blur-[120px] mix-blend-screen" />
-            </div>
+        <div className="min-h-screen bg-[#fafafa] text-[#050505] font-sans selection:bg-[#102a43]/20">
+            {/* Minimal Navy Ribbon Navigation */}
+            <nav className="w-full bg-[#102a43] text-white sticky top-0 z-50 shadow-md">
+                <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                        <MapPin size={18} className="text-white/80" />
+                        <span className="font-display tracking-[0.1em] text-sm md:text-base">Japan Archive</span>
+                    </div>
+                    {/* User Menu */}
+                    <div className="flex items-center gap-6">
+                        <span className="text-[10px] md:text-xs font-semibold tracking-widest uppercase text-white/50 hidden sm:block">National Collection</span>
+                        <UserMenu />
+                    </div>
+                </div>
+            </nav>
 
-            <div className="relative z-10 max-w-6xl mx-auto px-4 py-12 md:py-20">
-
-                {/* Header Section */}
-                <header className="mb-12 text-center md:text-left md:flex md:items-end md:justify-between">
-                    <div>
-                        <motion.div
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-blue-300"
-                        >
-                            <MapPin size={14} />
-                            <span>Japan Manhole Cards</span>
-                            {/* ユーザーメニュー（プロフィール画像 + ログアウト） */}
-                            <UserMenu />
-                        </motion.div>
+            <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-24">
+                {/* Header Section - Modern Art Exhibition Style */}
+                <header className="mb-24 flex flex-col md:flex-row md:items-end md:justify-between gap-12">
+                    <div className="max-w-4xl">
                         <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 }}
-                            className="text-4xl md:text-6xl font-bold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/60"
+                            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                            className="font-display text-7xl md:text-9xl lg:text-[130px] leading-[0.85] text-[#050505] break-words"
                         >
-                            Card Collector
+                            COLLECTOR
+                            <br />
+                            <span className="text-[#102a43]">CARDS</span>
                         </motion.h1>
                         <motion.p
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 0.2 }}
-                            className="text-white/50 text-lg max-w-xl"
+                            transition={{ delay: 0.4, duration: 0.8 }}
+                            className="text-gray-500 text-lg md:text-xl font-light max-w-2xl leading-relaxed mt-10 md:mt-12"
                         >
-                            マンホールカードのコレクションを管理しましょう。美しいご当地デザインの数々をここに。
+                            Discover, collect, and showcase the infrastructure masterpieces from regions around Japan. Curated for the modern archivist.
                         </motion.p>
                     </div>
 
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.3 }}
-                        className="mt-8 md:mt-0 flex flex-col items-center md:items-end"
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.6, duration: 0.8 }}
+                        className="flex flex-col items-start md:items-end pt-8 md:pt-0 border-t border-gray-200 md:border-t-0"
                     >
-                        <div className="text-sm text-white/50 mb-2 uppercase tracking-wider font-semibold">
-                            Completion
+                        <div className="text-xs text-gray-400 mb-1 font-bold tracking-widest uppercase">
+                            Exhibition Progress
                         </div>
-                        <div className="flex items-baseline gap-2">
-                            <span className="text-4xl font-bold text-white">{collectedCount}</span>
-                            <span className="text-xl text-white/40">/ {totalCount}</span>
-                        </div>
-                        <div className="w-48 h-2 bg-white/10 rounded-full mt-3 overflow-hidden">
-                            <motion.div
-                                initial={{ width: 0 }}
-                                animate={{ width: `${Math.round((collectedCount / totalCount) * 100)}%` }}
-                                transition={{ duration: 1, ease: 'easeOut' }}
-                                className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full"
-                            />
+                        <div className="flex items-baseline gap-1 font-display">
+                            <span className="text-6xl md:text-7xl text-[#102a43]">{collectedCount}</span>
+                            <span className="text-2xl md:text-3xl text-gray-300">/{totalCount}</span>
                         </div>
                     </motion.div>
                 </header>
 
-                {/* Controls Section */}
+                {/* Controls Section (Ultra-clean Navy underline) */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 }}
-                    className="flex flex-col md:flex-row gap-4 items-center justify-between mb-12 p-2 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md"
+                    transition={{ delay: 0.8 }}
+                    className="flex flex-col md:flex-row gap-8 items-center justify-between mb-20 pb-4 border-b-2 border-black/5"
                 >
-                    {/* Search Bar */}
-                    <div className="relative w-full md:w-auto md:flex-1 max-w-md px-2">
-                        <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-                            <Search className="h-5 w-5 text-white/40" />
+                    {/* Minimal Search */}
+                    <div className="relative w-full md:w-96 group">
+                        <div className="absolute inset-y-0 left-0 pl-1 flex items-center pointer-events-none">
+                            <Search className="h-5 w-5 text-gray-400 transition-colors group-focus-within:text-[#102a43]" />
                         </div>
                         <input
                             type="text"
-                            placeholder="都道府県、市区町村、弾数で検索..."
+                            placeholder="Search regions..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-12 pr-4 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                            className="w-full bg-transparent border-0 border-b-2 border-transparent rounded-none py-3 pl-10 pr-4 text-xl font-medium text-[#050505] placeholder-gray-300 focus:outline-none focus:border-[#102a43] transition-colors"
                         />
                     </div>
 
-                    {/* Filter Tabs */}
-                    <div className="flex p-1 bg-black/20 rounded-xl w-full md:w-auto overflow-x-auto hide-scrollbar">
+                    {/* Filter Links */}
+                    <div className="flex gap-10 w-full md:w-auto overflow-x-auto hide-scrollbar">
                         {[
-                            { id: 'all', label: 'All', icon: LayoutGrid },
-                            { id: 'collected', label: 'Collected', icon: CheckCircle2 },
-                            { id: 'uncollected', label: 'Missing', icon: CircleDashed },
+                            { id: 'all', label: 'All Items' },
+                            { id: 'collected', label: 'In Vault' },
+                            { id: 'uncollected', label: 'Missing' },
                         ].map((tab) => {
-                            const Icon = tab.icon;
                             const isActive = filter === tab.id;
                             return (
                                 <button
                                     key={tab.id}
                                     onClick={() => setFilter(tab.id as any)}
                                     className={cn(
-                                        "flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap",
+                                        "pb-3 text-sm md:text-base font-bold tracking-widest uppercase transition-all relative whitespace-nowrap",
                                         isActive
-                                            ? "bg-white/10 text-white shadow-lg border border-white/10"
-                                            : "text-white/50 hover:text-white/80 hover:bg-white/5 border border-transparent"
+                                            ? "text-[#102a43]"
+                                            : "text-gray-400 hover:text-[#050505]"
                                     )}
                                 >
-                                    <Icon size={16} className={isActive ? "text-blue-400" : ""} />
                                     {tab.label}
+                                    {isActive && (
+                                        <motion.div
+                                            layoutId="active-filter-navy"
+                                            className="absolute bottom-[-18px] left-0 right-0 h-[2px] bg-[#102a43]"
+                                        />
+                                    )}
                                 </button>
                             );
                         })}
                     </div>
                 </motion.div>
 
-                {/* Grid Section */}
-                <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {/* Asymmetrical Grid Section */}
+                <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
                     <AnimatePresence mode="popLayout">
-                        {filteredCards.map((card) => (
-                            <CardItem
-                                key={card.id}
-                                card={card}
-                                isCollected={!!collection[card.id]}
-                                onToggle={toggleCollection}
-                            />
+                        {filteredCards.map((card, index) => (
+                            <div key={card.id} className={cn(
+                                // Asymmetrical offset for museum feel
+                                index % 3 === 1 ? "md:mt-16" : "",
+                                index % 4 === 2 ? "lg:mt-24" : ""
+                            )}>
+                                <CardItem
+                                    card={card}
+                                    isCollected={!!collection[card.id]}
+                                    onToggle={toggleCollection}
+                                />
+                            </div>
                         ))}
                     </AnimatePresence>
                 </motion.div>
@@ -178,13 +179,10 @@ const AppContent: React.FC = () => {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="glass-panel rounded-3xl p-16 text-center shadow-xl mt-8"
+                        className="py-40 text-center"
                     >
-                        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-slate-800 text-slate-400">
-                            <MapPin className="h-8 w-8" />
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-2">該当するカードがありません</h3>
-                        <p className="text-slate-400">検索条件を変更するか、フィルター設定を確認してください。</p>
+                        <h3 className="font-display text-5xl text-gray-200 mb-6">EMPTY</h3>
+                        <p className="text-gray-500 font-medium text-lg">No exhibits match your search criteria.</p>
                     </motion.div>
                 )}
             </div>
