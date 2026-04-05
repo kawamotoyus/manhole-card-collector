@@ -9,16 +9,23 @@ interface Props {
     card: ManholeCard;
     isCollected: boolean;
     onToggle: (id: string) => void;
+    index: number;
 }
 
-export const CardItem: React.FC<Props> = ({ card, isCollected, onToggle }) => {
+export const CardItem: React.FC<Props> = ({ card, isCollected, onToggle, index }) => {
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            whileHover={{ y: -4, scale: 1.01 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+            layout
+            initial={{ opacity: 0, y: 50, scale: 0.9, rotateX: 15 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+            exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+            whileHover={{ y: -8, scale: 1.03, boxShadow: "0 25px 30px -5px rgba(0, 0, 0, 0.4)" }}
+            transition={{ 
+                type: 'spring', 
+                stiffness: 350, 
+                damping: 25,
+                delay: (index % 24) * 0.035 
+            }}
             className={twMerge(
                 clsx(
                     "glass-panel relative flex flex-col justify-between overflow-hidden rounded-2xl transition-all duration-300",
