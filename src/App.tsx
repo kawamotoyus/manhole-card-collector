@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCollection } from './hooks/useCollection';
 import scrapedCards from './data/scraped_cards.json';
@@ -23,6 +23,8 @@ const AppContent: React.FC = () => {
     const { collection, toggleCollection } = useCollection();
     const [filter, setFilter] = useState<'all' | 'collected' | 'uncollected'>('all');
     const [searchQuery, setSearchQuery] = useState('');
+    const [displayedCount, setDisplayedCount] = useState(24);
+    const observerTarget = useRef<HTMLDivElement>(null);
 
     const collectedCount = Object.values(collection).filter(Boolean).length;
     const totalCount = SAMPLE_CARDS.length;
@@ -45,6 +47,29 @@ const AppContent: React.FC = () => {
             return matchesFilter && matchesSearch;
         });
     }, [collection, filter, searchQuery]);
+
+    // リストのフィルタや検索条件が変わったら表示件数をリセット
+    useEffect(() => {
+        setDisplayedCount(24);
+    }, [filter, searchQuery]);
+
+    // 無限スクロール用の IntersectionObserver を設定
+    useEffect(() => {
+        const currentTarget = observerTarget.current;
+        if (!currentTarget) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    setDisplayedCount((prev) => prev + 24);
+                }
+            },
+            { rootMargin: '600px' } // 下端に到達する少し前に読み込み開始
+        );
+
+        observer.observe(currentTarget);
+        return () => observer.disconnect();
+    }, [filteredCards]);
 
     return (
         <div className="min-h-screen bg-[#111116] text-white selection:bg-blue-500/30">
@@ -163,16 +188,24 @@ const AppContent: React.FC = () => {
                 {/* Grid Section */}
                 <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     <AnimatePresence mode="popLayout">
-                        {filteredCards.map((card) => (
+                        {filteredCards.slice(0, displayedCount).map((card, index) => (
                             <CardItem
                                 key={card.id}
                                 card={card}
                                 isCollected={!!collection[card.id]}
                                 onToggle={toggleCollection}
+                                index={index}
                             />
                         ))}
                     </AnimatePresence>
                 </motion.div>
+
+                {/* Infinite Scroll Trigger */}
+                {displayedCount < filteredCards.length && (
+                    <div ref={observerTarget} className="flex h-32 items-center justify-center mt-8">
+                        <Loader2 className="w-8 h-8 text-white/30 animate-spin" />
+                    </div>
+                )}
 
                 {filteredCards.length === 0 && (
                     <motion.div
